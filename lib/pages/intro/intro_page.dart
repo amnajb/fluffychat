@@ -3,6 +3,7 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+import 'package:fluffychat/config/brand.dart';
 import 'package:fluffychat/config/setting_keys.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pages/intro/flows/restore_backup_flow.dart';
@@ -144,7 +145,8 @@ class IntroPage extends StatelessWidget {
                               mainAxisSize: .min,
                               crossAxisAlignment: .stretch,
                               children: [
-                                if (!hasPresetHomeserver)
+                                if (!hasPresetHomeserver ||
+                                    Brand.tokenRegistration)
                                   ElevatedButton(
                                     style: ElevatedButton.styleFrom(
                                       backgroundColor:
@@ -153,7 +155,7 @@ class IntroPage extends StatelessWidget {
                                           theme.colorScheme.onSecondary,
                                     ),
                                     onPressed: () => context.go(
-                                      '${GoRouterState.of(context).uri.path}/sign_up',
+                                      '${GoRouterState.of(context).uri.path}/${hasPresetHomeserver ? 'register' : 'sign_up'}',
                                     ),
                                     child: Text(
                                       L10n.of(context).createNewAccount,

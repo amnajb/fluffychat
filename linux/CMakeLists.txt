@@ -6,10 +6,15 @@ project(runner LANGUAGES CXX)
 set(OPENSSL_USE_STATIC_LIBS OFF)
 # The name of the executable created for the application. Change this to change
 # the on-disk name of your application.
-set(BINARY_NAME "fluffychat")
+# The flutter tool reads the next line literally, so the binary name cannot
+# come from brand.json. "omchat" itself is the terminal client.
+set(BINARY_NAME "omchat-desktop")
+# Remaining brand values come from /brand.json (see lib/config/brand.dart).
+file(READ "${CMAKE_CURRENT_SOURCE_DIR}/../brand.json" BRAND_JSON)
+string(JSON BRAND_NAME GET "${BRAND_JSON}" BRAND_NAME)
 # The unique GTK application identifier for this application. See:
 # https://wiki.gnome.org/HowDoI/ChooseApplicationID
-set(APPLICATION_ID "chat.fluffy.fluffychat")
+string(JSON APPLICATION_ID GET "${BRAND_JSON}" BRAND_APP_ID)
 
 # Explicitly opt in to modern CMake behaviors to avoid warnings with recent
 # versions of CMake.
@@ -57,6 +62,7 @@ find_package(PkgConfig REQUIRED)
 pkg_check_modules(GTK REQUIRED IMPORTED_TARGET gtk+-3.0)
 
 add_definitions(-DAPPLICATION_ID="${APPLICATION_ID}")
+add_definitions(-DBRAND_NAME="${BRAND_NAME}")
 
 # Define the application target. To change its name, change BINARY_NAME above,
 # not the value here, or `flutter run` will no longer work.

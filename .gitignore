@@ -324,3 +324,10 @@ macos/FluffyChat.app/Contents/Resources/wakelock_plus_wakelock_plus.bundle/Conte
 macos/FluffyChat.app/Contents/_CodeSignature/CodeResources
 macos/FluffyChat.app.dSYM.zip
 macos/FluffyChat.pkg
+
+# omchat: deployment values and signing material never go into the repo
+brand.local.json
+/android/key.properties
+*.jks
+*.keystore
+!/android/app/dummy.keystore

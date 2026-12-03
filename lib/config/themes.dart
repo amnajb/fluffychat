@@ -5,6 +5,7 @@
 
 import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/config/setting_keys.dart';
+import 'package:fluffychat/omchat/omchat_theme.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -45,16 +46,20 @@ abstract class FluffyThemes {
     Brightness brightness, [
     Color? seed,
   ]) {
-    final colorScheme = ColorScheme.fromSeed(
-      brightness: brightness,
-      seedColor: seed ?? Color(AppSettings.colorSchemeSeedInt.value),
-      dynamicSchemeVariant: DynamicSchemeVariant.rainbow,
-    );
+    final palette = OmchatTheme.paletteFor(seed);
+    if (palette != null) brightness = palette.brightness;
+    final colorScheme =
+        palette?.colorScheme ??
+        ColorScheme.fromSeed(
+          brightness: brightness,
+          seedColor: seed ?? Color(AppSettings.colorSchemeSeedInt.value),
+          dynamicSchemeVariant: DynamicSchemeVariant.rainbow,
+        );
     final isColumnMode = FluffyThemes.isColumnMode(context);
     final dividerColor = brightness == Brightness.dark
         ? colorScheme.surfaceContainerHighest
         : colorScheme.surfaceContainer;
-    return ThemeData(
+    final theme = ThemeData(
       visualDensity: VisualDensity.standard,
       useMaterial3: true,
       brightness: brightness,
@@ -130,6 +135,7 @@ abstract class FluffyThemes {
         ),
       ),
     );
+    return OmchatTheme.decorate(theme, palette);
   }
 }
 
@@ -139,11 +145,15 @@ extension on Brightness {
 }
 
 extension BubbleColorTheme on ThemeData {
-  Color get bubbleColor => brightness == Brightness.light
+  Color get bubbleColor => OmchatTheme.active
+      ? colorScheme.surfaceContainer
+      : brightness == Brightness.light
       ? colorScheme.primary
       : colorScheme.primaryContainer;
 
-  Color get onBubbleColor => brightness == Brightness.light
+  Color get onBubbleColor => OmchatTheme.active
+      ? colorScheme.onSurface
+      : brightness == Brightness.light
       ? colorScheme.onPrimary
       : colorScheme.onPrimaryContainer;
 

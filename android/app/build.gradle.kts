@@ -32,6 +32,17 @@ configurations.all {
 }
 
 
+// Brand values come from /brand.json, overridden by the git-ignored
+// /brand.local.json (see lib/config/brand.dart).
+val brand = mutableMapOf<String, Any?>()
+listOf("brand.json", "brand.local.json").forEach { name ->
+    val file = rootProject.file("../$name")
+    if (file.exists()) {
+        @Suppress("UNCHECKED_CAST")
+        brand.putAll(groovy.json.JsonSlurper().parse(file) as Map<String, Any?>)
+    }
+}
+
 android {
     namespace = "chat.fluffy.fluffychat"
     // Workaround for https://github.com/juliansteenbakker/flutter_secure_storage/issues/1224
@@ -66,7 +77,8 @@ android {
     }
 
     defaultConfig {
-        applicationId = "chat.fluffy.fluffychat"
+        applicationId = brand["BRAND_APP_ID"] as String
+        manifestPlaceholders["brandName"] = brand["BRAND_NAME"] as String
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- omchat glyph without the tile, for splash screens and adaptive icons. -->
+  <defs>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3.2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <g fill="none" stroke-linejoin="miter" filter="url(#glow)">
+    <path d="M26 32h76v50H62L44 100V82H26z" stroke="#ff2e88" stroke-width="6"/>
+    <path d="M40 47l12 10-12 10" stroke="#22e0ff" stroke-width="6" stroke-linecap="square"/>
+  </g>
+  <rect x="61" y="60" width="22" height="8" fill="#ffae1a" filter="url(#glow)"/>
+</svg>

@@ -3,16 +3,18 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+import 'package:fluffychat/omchat/omchat_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 extension StringColor on String {
   static final _colorSchemeCache = <String, ColorScheme>{};
 
   ColorScheme get colorScheme =>
-      _colorSchemeCache[this] ??= ColorScheme.fromSeed(
+      OmchatTheme.senderScheme(this) ??
+      (_colorSchemeCache[this] ??= ColorScheme.fromSeed(
         seedColor: _getColorLight(0.3),
         dynamicSchemeVariant: DynamicSchemeVariant.rainbow,
-      );
+      ));
 
   Color _getColorLight(double light) {
     var number = 0.0;

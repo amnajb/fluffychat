@@ -7,6 +7,7 @@ import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/config/setting_keys.dart';
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/omchat/omchat_theme.dart';
 import 'package:fluffychat/utils/platform_infos.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:particles_network/particles_network.dart';
@@ -55,7 +56,8 @@ class LoginScaffold extends StatelessWidget {
           ),
           child: Stack(
             children: [
-              if (!MediaQuery.disableAnimationsOf(context))
+              if (!MediaQuery.disableAnimationsOf(context) &&
+                  !OmchatTheme.active)
                 ParticleNetwork(
                   maxSpeed: 0.25,
                   particleColor: theme.colorScheme.primary,

@@ -10,6 +10,7 @@ import 'package:emoji_picker_flutter/emoji_picker_flutter.dart';
 import 'package:fluffychat/config/setting_keys.dart';
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/omchat/omchat_theme.dart';
 import 'package:fluffychat/utils/adaptive_bottom_sheet.dart';
 import 'package:fluffychat/utils/date_time_extension.dart';
 import 'package:fluffychat/utils/file_description.dart';
@@ -217,7 +218,8 @@ class Message extends StatelessWidget {
               color: theme.colorScheme.surface,
             ),
           ];
-    final eventStateTextColor = theme.colorScheme.onSurface;
+    final eventStateTextColor =
+        OmchatTheme.palette?.dim ?? theme.colorScheme.onSurface;
 
     return Center(
       child: SwipeToReply(
@@ -438,7 +440,14 @@ class Message extends StatelessWidget {
                                       color: noBubble
                                           ? Colors.transparent
                                           : color,
-                                      borderRadius: borderRadius,
+                                      borderRadius: OmchatTheme.active
+                                          ? null
+                                          : borderRadius,
+                                      border: noBubble
+                                          ? null
+                                          : OmchatTheme.bubbleBorder(
+                                              ownMessage: ownMessage,
+                                            ),
                                     ),
                                     clipBehavior: Clip.antiAlias,
                                     child: BubbleBackground(
@@ -527,15 +536,25 @@ class Message extends StatelessWidget {
                                                   );
                                                 },
                                               ),
-                                            MessageContent(
-                                              displayEvent,
-                                              textColor: textColor,
-                                              linkColor: linkColor,
-                                              onInfoTab: onInfoTab,
-                                              borderRadius: borderRadius,
-                                              timeline: timeline,
-                                              selected: selected,
-                                              bigEmojis: bigEmojis,
+                                            OmchatTheme.prompt(
+                                              show:
+                                                  ownMessage &&
+                                                  !bigEmojis.contains(
+                                                    event.eventId,
+                                                  ) &&
+                                                  displayEvent.messageType ==
+                                                      MessageTypes.Text &&
+                                                  !displayEvent.redacted,
+                                              child: MessageContent(
+                                                displayEvent,
+                                                textColor: textColor,
+                                                linkColor: linkColor,
+                                                onInfoTab: onInfoTab,
+                                                borderRadius: borderRadius,
+                                                timeline: timeline,
+                                                selected: selected,
+                                                bigEmojis: bigEmojis,
+                                              ),
                                             ),
                                           ],
                                         ),
@@ -573,8 +592,11 @@ class Message extends StatelessWidget {
                                         !previousEventSameSender ||
                                         selected))
                                   Text(
-                                    ' ${selected ? event.originServerTs.localizedDetailedTime(context) : event.originServerTs.localizedTimeOfDay(context)}',
+                                    ' ${OmchatTheme.label(selected ? event.originServerTs.localizedDetailedTime(context) : event.originServerTs.localizedTimeOfDay(context))}',
                                     style: TextStyle(
+                                      letterSpacing: OmchatTheme.active
+                                          ? 1.1
+                                          : null,
                                       color: eventStateTextColor,
                                       fontSize: 11,
                                       shadows: wallpaperTextShadow,

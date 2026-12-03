@@ -5,6 +5,8 @@
 
 import 'package:collection/collection.dart';
 import 'package:dynamic_color/dynamic_color.dart';
+import 'package:fluffychat/config/brand.dart';
+import 'package:fluffychat/omchat/omchat_theme.dart';
 import 'package:fluffychat/utils/color_value.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
@@ -87,7 +89,16 @@ class ThemeController extends State<ThemeBuilder> {
   @override
   void initState() {
     WidgetsBinding.instance.addPostFrameCallback(_loadData);
+    OmchatTheme.changes.addListener(_onPaletteChanged);
     super.initState();
+  }
+
+  void _onPaletteChanged() => setState(() {});
+
+  @override
+  void dispose() {
+    OmchatTheme.changes.removeListener(_onPaletteChanged);
+    super.dispose();
   }
 
   @override
@@ -95,8 +106,11 @@ class ThemeController extends State<ThemeBuilder> {
     return Provider(
       create: (_) => this,
       child: DynamicColorBuilder(
-        builder: (light, _) =>
-            widget.builder(context, themeMode, primaryColor ?? light?.primary),
+        builder: (light, _) => widget.builder(
+          context,
+          themeMode,
+          primaryColor ?? (Brand.followSystemColor ? light?.primary : null),
+        ),
       ),
     );
   }

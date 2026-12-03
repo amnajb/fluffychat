@@ -6,6 +6,7 @@
 import 'package:emoji_picker_flutter/locales/default_emoji_set_locale.dart';
 import 'package:fluffychat/config/setting_keys.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/omchat/omchat_theme.dart';
 import 'package:fluffychat/pages/chat/recording_input_row.dart';
 import 'package:fluffychat/pages/chat/recording_view_model.dart';
 import 'package:fluffychat/utils/other_party_can_receive.dart';
@@ -304,6 +305,9 @@ class ChatInputRow extends StatelessWidget {
                             top: 3.0,
                           ),
                           counter: const SizedBox.shrink(),
+                          prefixIcon: OmchatTheme.composerPrompt(),
+                          prefixIconConstraints: const BoxConstraints(),
+                          focusedBorder: InputBorder.none,
                           hintText: controller.room.encrypted
                               ? L10n.of(context).encryptedMessage
                               : L10n.of(context).unencryptedMessage,

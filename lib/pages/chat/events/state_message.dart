@@ -5,6 +5,7 @@
 
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/omchat/omchat_theme.dart';
 import 'package:fluffychat/pages/chat/utd_dialog.dart';
 import 'package:fluffychat/utils/matrix_sdk_extensions/matrix_locals.dart';
 import 'package:fluffychat/widgets/avatar.dart';
@@ -39,7 +40,9 @@ class StateMessage extends StatelessWidget {
                 child: Padding(
                   padding: const EdgeInsets.all(4),
                   child: Material(
-                    color: theme.colorScheme.surface.withAlpha(128),
+                    color: theme.colorScheme.surface.withAlpha(
+                      OmchatTheme.active ? 0 : 128,
+                    ),
                     borderRadius: BorderRadius.circular(
                       AppConfig.borderRadius / 3,
                     ),
@@ -54,8 +57,10 @@ class StateMessage extends StatelessWidget {
                             if (event.type != EventTypes.Encrypted ||
                                 event.redacted)
                               TextSpan(
-                                text: event.calcLocalizedBody(
-                                  MatrixLocals(L10n.of(context)),
+                                text: OmchatTheme.comment(
+                                  event.calcLocalizedBody(
+                                    MatrixLocals(L10n.of(context)),
+                                  ),
                                 ),
                               )
                             else ...[
@@ -109,6 +114,7 @@ class StateMessage extends StatelessWidget {
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontSize: 11,
+                          color: OmchatTheme.palette?.dim,
                           decoration: event.redacted
                               ? TextDecoration.lineThrough
                               : null,

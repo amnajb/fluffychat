@@ -8,6 +8,7 @@ import 'dart:ui' as ui;
 import 'package:desktop_drop/desktop_drop.dart';
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/omchat/omchat_theme.dart';
 import 'package:fluffychat/pages/chat/chat.dart';
 import 'package:fluffychat/pages/chat/chat_app_bar_list_tile.dart';
 import 'package:fluffychat/pages/chat/chat_app_bar_title.dart';
@@ -406,7 +407,10 @@ class ChatView extends StatelessWidget {
                                             : theme
                                                   .colorScheme
                                                   .surfaceContainer,
-                                        borderRadius: BorderRadius.circular(32),
+                                        shape: OmchatTheme.composerShape,
+                                        borderRadius: OmchatTheme.active
+                                            ? null
+                                            : BorderRadius.circular(32),
                                         child:
                                             controller.room.membership ==
                                                 .invite

@@ -42,7 +42,10 @@ Future<void> connectToHomeserverFlow(
     final supportsSso = loginFlows.any((flow) => flow.type == 'm.login.sso');
 
     if ((kIsWeb || PlatformInfos.isLinux) &&
-        (supportsSso || authMetadata != null || (signUp && regLink != null))) {
+        (supportsSso ||
+            (authMetadata != null &&
+                AppSettings.enableMatrixNativeOIDC.value) ||
+            (signUp && regLink != null))) {
       if (!context.mounted) return;
       final consent = await showOkCancelAlertDialog(
         context: context,

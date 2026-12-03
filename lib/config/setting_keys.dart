@@ -6,6 +6,7 @@
 import 'dart:convert';
 
 import 'package:async/async.dart';
+import 'package:fluffychat/config/brand.dart';
 import 'package:fluffychat/utils/platform_infos.dart';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
@@ -153,6 +154,12 @@ enum AppSettings<T> {
         Logs().v('[ConfigLoader] config.json not found', e);
       }
     }
+
+    // Brand defaults rank below MDM / config.json, above upstream defaults.
+    _platformConfiguration = {
+      ...Brand.settingsDefaults(),
+      ...?_platformConfiguration,
+    };
 
     return store;
   }

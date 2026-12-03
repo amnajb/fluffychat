@@ -6,6 +6,7 @@
 import 'dart:async';
 
 import 'package:fluffychat/config/themes.dart';
+import 'package:fluffychat/omchat/token_register_page.dart';
 import 'package:fluffychat/pages/archive/archive.dart';
 import 'package:fluffychat/pages/bootstrap/bootstrap_page.dart';
 import 'package:fluffychat/pages/chat/chat.dart';
@@ -93,6 +94,12 @@ abstract class AppRoutes {
             state,
             Login(client: state.extra as Client),
           ),
+          redirect: loggedInRedirect,
+        ),
+        GoRoute(
+          path: 'register',
+          pageBuilder: (context, state) =>
+              defaultPageBuilder(context, state, const TokenRegisterPage()),
           redirect: loggedInRedirect,
         ),
       ],

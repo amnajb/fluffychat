@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 import 'package:fluffychat/config/themes.dart';
+import 'package:fluffychat/omchat/omchat_theme.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:matrix/matrix.dart';
 
@@ -40,6 +41,13 @@ class UnreadBubble extends StatelessWidget {
             ? theme.colorScheme.primary
             : theme.colorScheme.primaryContainer,
         borderRadius: BorderRadius.circular(unreadBubbleSize),
+        boxShadow: hasNotifications
+            ? OmchatTheme.glow(
+                room.highlightCount > 0
+                    ? theme.colorScheme.error
+                    : theme.colorScheme.primary,
+              )
+            : null,
       ),
       child: hasNotifications || room.markedUnread
           ? Text(

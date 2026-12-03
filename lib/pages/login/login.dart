@@ -5,6 +5,7 @@
 
 import 'dart:async';
 
+import 'package:fluffychat/config/setting_keys.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/utils/localized_exception_extension.dart';
 import 'package:fluffychat/widgets/adaptive_dialogs/show_ok_cancel_alert_dialog.dart';
@@ -112,6 +113,7 @@ class LoginController extends State<Login> {
 
   Future<void> _checkWellKnown(String userId) async {
     if (mounted) setState(() => usernameError = null);
+    if (AppSettings.presetHomeserver.value.isNotEmpty) return;
     if (!userId.isValidMatrixIdStrict()) return;
     final oldHomeserver = widget.client.homeserver;
     try {

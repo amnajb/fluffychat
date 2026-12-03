@@ -1,0 +1,19 @@
+{
+  "BRAND_NAME": "omchat",
+  "BRAND_APP_ID": "io.github.amnajb.omchat",
+  "BRAND_CONFIG_DIR": "omchat",
+  "BRAND_HOMESERVER": "",
+  "BRAND_LOCK_HOMESERVER": "true",
+  "BRAND_TOKEN_REGISTRATION": "true",
+  "BRAND_FOLLOW_SYSTEM_COLOR": "false",
+  "BRAND_THEME": "cyberpunk",
+  "BRAND_SCANLINES": "false",
+  "BRAND_COLOR_ACCENT": "#ff2e88",
+  "BRAND_COLOR_SECONDARY": "#22e0ff",
+  "BRAND_COLOR_WARNING": "#ffae1a",
+  "BRAND_COLOR_BACKGROUND": "#0a0c11",
+  "BRAND_COLOR_FOREGROUND": "#cdd6e8",
+  "BRAND_SOURCE_URL": "https://github.com/amnajb/fluffychat",
+  "BRAND_WEBSITE": "https://github.com/amnajb/fluffychat",
+  "BRAND_PRIVACY_URL": "https://github.com/amnajb/fluffychat/blob/omchat/PRIVACY.md"
+}

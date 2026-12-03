@@ -7,6 +7,7 @@ import 'package:emoji_picker_flutter/emoji_picker_flutter.dart';
 import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/config/setting_keys.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/omchat/omchat_theme.dart';
 import 'package:fluffychat/pages/chat/trust_user_key_dialog.dart';
 import 'package:fluffychat/utils/markdown_context_builder.dart';
 import 'package:fluffychat/utils/platform_infos.dart';
@@ -404,6 +405,9 @@ class InputBar extends StatelessWidget {
           controller: controller,
           focusNode: focusNode,
           readOnly: readOnly,
+          cursorWidth: OmchatTheme.cursorWidth ?? 2.0,
+          cursorRadius: OmchatTheme.cursorRadius,
+          cursorColor: OmchatTheme.cursorColor,
           onEditingComplete: () {
             // To not lose focus on iOS:
             // https://github.com/krille-chan/fluffychat/issues/2784

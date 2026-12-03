@@ -5,6 +5,8 @@
 
 import 'dart:ui';
 
+import 'package:fluffychat/config/brand.dart';
+
 abstract class AppConfig {
   static const Color primaryColor = Color(0xFF261386);
 
@@ -19,7 +21,7 @@ abstract class AppConfig {
   static const String schemePrefix = 'matrix:';
   static const String pushNotificationsChannelId = 'fluffychat_push';
   static const String pushNotificationsAppId = 'chat.fluffy.fluffychat';
-  static const double borderRadius = 18.0;
+  static const double borderRadius = Brand.theme == 'material' ? 18.0 : 2.0;
   static const double spaceBorderRadius = 11.0;
   static const double columnWidth = 360.0;
 
@@ -36,10 +38,8 @@ abstract class AppConfig {
   static const String windowsNotificationGuid =
       '4894dfda-c70a-4ebc-b139-acae55f3988d';
 
-  static const String sourceCodeUrl =
-      'https://github.com/krille-chan/fluffychat';
-  static const String supportUrl =
-      'https://github.com/krille-chan/fluffychat/issues';
+  static const String sourceCodeUrl = Brand.sourceUrl;
+  static const String supportUrl = '${Brand.sourceUrl}/issues';
   static const String changelogUrl = 'https://fluffychat.im/changelog/';
   static const String latestReleaseApiUrl =
       'https://api.github.com/repos/krille-chan/fluffychat/releases/latest';
@@ -48,11 +48,7 @@ abstract class AppConfig {
 
   static const Set<String> defaultReactions = {'👍', '❤️', '😂', '😮', '😢'};
 
-  static final Uri newIssueUrl = Uri(
-    scheme: 'https',
-    host: 'github.com',
-    path: '/krille-chan/fluffychat/issues/new',
-  );
+  static final Uri newIssueUrl = Uri.parse('${Brand.sourceUrl}/issues/new');
 
   static final Uri homeserverList = Uri(
     scheme: 'https',

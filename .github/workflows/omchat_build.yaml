@@ -1,0 +1,104 @@
+name: omchat builds
+
+# Manual only. Produces unsigned-for-distribution test builds; a real
+# release needs the signing key (never stored in this repository).
+on:
+  workflow_dispatch:
+    inputs:
+      homeserver:
+        description: "BRAND_HOMESERVER (empty: user chooses)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version-file: .fvmrc
+          cache: true
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android
+      - name: Brand override
+        if: inputs.homeserver != ''
+        env:
+          HOMESERVER: ${{ inputs.homeserver }}
+        run: |
+          jq -n --arg hs "$HOMESERVER" '{BRAND_HOMESERVER: $hs}' > brand.local.json
+      - name: Throwaway signing key (CI test builds only)
+        working-directory: android
+        run: |
+          pass=$(openssl rand -hex 16)
+          keytool -genkeypair -keystore "$RUNNER_TEMP/ci.jks" -storetype JKS \
+            -keyalg RSA -keysize 2048 -validity 30 -alias ci \
+            -dname "CN=omchat CI test build" -storepass "$pass" -keypass "$pass"
+          printf 'storePassword=%s\nkeyPassword=%s\nkeyAlias=ci\nstoreFile=%s\n' \
+            "$pass" "$pass" "$RUNNER_TEMP/ci.jks" > key.properties
+      - run: flutter pub get
+      - run: scripts/omchat-build.sh apk
+      - uses: actions/upload-artifact@v7
+        with:
+          name: omchat-android-arm64
+          path: build/app/outputs/flutter-apk/app-release.apk
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version-file: .fvmrc
+          cache: true
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Brand override
+        if: inputs.homeserver != ''
+        shell: bash
+        env:
+          HOMESERVER: ${{ inputs.homeserver }}
+        run: |
+          jq -n --arg hs "$HOMESERVER" '{BRAND_HOMESERVER: $hs}' > brand.local.json
+      - run: flutter pub get
+      - shell: bash
+        run: scripts/omchat-build.sh windows
+      - uses: actions/upload-artifact@v7
+        with:
+          name: omchat-windows-x64
+          path: build/windows/x64/runner/Release
+
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y clang cmake ninja-build pkg-config lld \
+            libgtk-3-dev libsecret-1-dev libjsoncpp-dev liblzma-dev \
+            libmpv-dev libwebkit2gtk-4.1-dev libhandy-1-dev libssl-dev
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version-file: .fvmrc
+          cache: true
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Brand override
+        if: inputs.homeserver != ''
+        env:
+          HOMESERVER: ${{ inputs.homeserver }}
+        run: |
+          jq -n --arg hs "$HOMESERVER" '{BRAND_HOMESERVER: $hs}' > brand.local.json
+      - run: flutter pub get
+      - run: scripts/omchat-build.sh linux
+      - run: tar -C build/linux/x64/release -czf omchat-linux-x64.tar.gz bundle
+      - uses: actions/upload-artifact@v7
+        with:
+          name: omchat-linux-x64
+          path: omchat-linux-x64.tar.gz
